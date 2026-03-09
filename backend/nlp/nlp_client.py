@@ -1,8 +1,13 @@
+import os.path
+
 from transformers import pipeline, XLMRobertaTokenizer
 
+from Alice.settings import BASE_DIR
+
+path = os.path.join(BASE_DIR,'nlp_model')
 class NlpClient:
     def __init__(self):
-        self.model_dir = r'D:\Aris\Alice\nlp_model'
+        self.model_dir = path
         tokenizer = XLMRobertaTokenizer.from_pretrained(self.model_dir)
 
         self.pipe = pipeline(
